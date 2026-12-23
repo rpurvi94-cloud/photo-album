@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cherish • Photo Diary</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display, Caveat (handwriting), Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Tone.js for gentle music box chime & camera shutter sound -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="site-theme-bunny flex flex-col min-h-screen">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 backdrop-blur-md border-b px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 transition-colors">
+        <div class="flex items-center gap-3">
+            <span class="text-xl">✨</span>
+            <h1 class="font-serif-display font-semibold text-lg sm:text-xl tracking-tight">Cherish • Photo Diary</h1>
+        </div>
+
+        <nav class="flex flex-wrap items-center gap-2">
+            <button onclick="openThemeModal()" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white/80 hover:bg-white border border-black/10 shadow-sm transition flex items-center gap-1.5">
+                <span>🎨</span> Theme
+            </button>
+            <button onclick="openAlbumsModal()" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white/80 hover:bg-white border border-black/10 shadow-sm transition flex items-center gap-1.5">
+                <span>📚</span> Albums
+            </button>
+            <button onclick="openCoverPickerModal()" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white/80 hover:bg-white border border-black/10 shadow-sm transition flex items-center gap-1.5">
+                <span>🌸</span> Cover Style
+            </button>
+            <button onclick="openBackupModal()" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white/80 hover:bg-white border border-black/10 shadow-sm transition flex items-center gap-1.5">
+                <span>💾</span> Backup
+            </button>
+            <button onclick="toggleBook()" id="toggleBookBtn" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white hover:bg-gray-50 border border-black/15 shadow-sm transition flex items-center gap-1.5">
+                <span>📖</span> <span id="toggleBookLabel">Open Book</span>
+            </button>
+            <button onclick="download3DFlipbookHTML()" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-rose-200 hover:bg-rose-300 text-stone-800 border border-rose-300 shadow-sm transition flex items-center gap-1.5">
+                <span>📥</span> Download 3D Diary
+            </button>
+        </nav>
+    </header>
+
+    <!-- Main Stage -->
+    <main class="flex-1 flex flex-col lg:flex-row items-center justify-center gap-8 p-4 sm:p-8 relative overflow-hidden">
+
+        <!-- Left Pagination Arrow (visible when book is open) -->
+        <button id="prevPageBtn" onclick="changeSpread(-1)" class="hidden z-30 w-11 h-11 rounded-full bg-white/90 hover:bg-white border border-black/10 shadow-md flex items-center justify-center text-lg transition disabled:opacity-40" title="Previous Spread">
+            ‹
+        </button>
+
+        <!-- 3D Book Stage -->
+        <div id="bookStage" class="relative flex items-center justify-center w-full max-w-4xl">
+
+            <!-- Closed Hardcover View -->
+            <div id="closedBook" onclick="toggleBook()" class="cover-base cover-linen relative w-[290px] sm:w-[330px] h-[410px] sm:h-[460px] rounded-r-2xl rounded-l-md cursor-pointer transition-transform duration-500 hover:scale-[1.02] flex flex-col items-center justify-between p-6 select-none overflow-hidden">
+                <!-- Decorative Cover Tape -->
+                <div class="w-20 h-5 bg-white/60 backdrop-blur-sm rotate-[-2deg] shadow-sm -mb-3 z-10 rounded-sm"></div>
+
+                <!-- Cover Polaroid -->
+                <div class="bg-white p-2.5 pb-6 rounded shadow-lg w-[85%] rotate-[-1deg] relative z-10">
+                    <div class="aspect-square bg-stone-100 rounded-sm overflow-hidden flex items-center justify-center">
+                        <img id="coverPhotoImg" src="" alt="Cover Photo" class="w-full h-full object-cover hidden">
+                        <div id="coverPhotoPlaceholder" class="text-center p-4 text-stone-400">
+                            <span class="text-3xl block mb-1">📷</span>
+                            <span class="text-xs font-medium">Add Cover Photo</span>
+                        </div>
+                    </div>
+                    <button onclick="event.stopPropagation(); openCoverPickerModal();" class="absolute bottom-1.5 right-2 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 transition">
+                        Edit Cover
+                    </button>
+                </div>
+
+                <!-- Cover Title & Subtitle -->
+                <div class="text-center z-10 mt-2">
+                    <h2 id="coverTitleDisplay" class="font-serif-display text-2xl font-bold leading-tight">Cherish Diary</h2>
+                    <p id="coverSubtitleDisplay" class="text-[11px] uppercase tracking-[0.2em] opacity-80 mt-1">Picnics & Days</p>
+                    <p class="font-handwriting text-sm opacity-75 mt-2">Tap cover to open diary ✨</p>
+                </div>
+
+                <!-- Stickers Layer on Cover -->
+                <div id="coverStickersLayer" class="absolute inset-0 pointer-events-none z-20"></div>
+            </div>
+
+            <!-- Open Book Spread View (2x2 Photos Per Page) -->
+            <div id="openBook" class="hidden w-full rounded-2xl p-2 sm:p-3 shadow-2xl relative" style="background: var(--casing);">
+                <div class="grid grid-cols-1 md:grid-cols-2 rounded-xl overflow-hidden shadow-inner relative" style="background-color: var(--paper);">
+                    <!-- Spine Shadow -->
+                    <div class="hidden md:block absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-8 bg-gradient-to-r from-transparent via-black/10 to-transparent pointer-events-none z-10"></div>
+
+                    <!-- Left Page (4 Photos) -->
+                    <div class="p-4 sm:p-6 border-b md:border-b-0 md:border-r border-black/10 min-h-[420px] flex flex-col justify-between">
+                        <div id="leftPageGrid" class="grid grid-cols-2 gap-3 sm:gap-4 flex-1"></div>
+                        <div class="text-center text-[11px] opacity-50 mt-3 font-medium" id="leftPageNum">Page 1</div>
+                    </div>
+
+                    <!-- Right Page (4 Photos) -->
+                    <div class="p-4 sm:p-6 min-h-[420px] flex flex-col justify-between">
+                        <div id="rightPageGrid" class="grid grid-cols-2 gap-3 sm:gap-4 flex-1"></div>
+                        <div class="text-center text-[11px] opacity-50 mt-3 font-medium" id="rightPageNum">Page 2</div>
+                    </div>
+
+                    <!-- Draggable Stickers Layer on Spread -->
+                    <div id="spreadStickersLayer" class="absolute inset-0 pointer-events-none z-20"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Pagination Arrow (visible when book is open) -->
+        <button id="nextPageBtn" onclick="changeSpread(1)" class="hidden z-30 w-11 h-11 rounded-full bg-white/90 hover:bg-white border border-black/10 shadow-md flex items-center justify-center text-lg transition disabled:opacity-40" title="Next Spread">
+            ›
+        </button>
+
+        <!-- Floating Camera Widget Card -->
+        <aside class="flex flex-col items-center gap-3 z-20">
+            <button onclick="openCameraModal('photo')" class="w-44 p-5 rounded-3xl bg-white/90 hover:bg-white border border-black/10 shadow-lg hover:shadow-xl transition transform hover:-translate-y-1 flex flex-col items-center text-center">
+                <div class="w-16 h-16 rounded-2xl bg-rose-100 flex items-center justify-center text-3xl mb-3 shadow-inner">
+                    📸
+                </div>
+                <span class="font-semibold text-sm text-stone-800">Click Photo</span>
+                <span class="text-[11px] text-stone-500 mt-1">Snap live or upload into this diary</span>
+            </button>
+            <button onclick="openCoverPickerModal()" class="px-4 py-2 rounded-full bg-white/85 hover:bg-white border border-black/10 shadow-sm text-xs font-medium text-stone-700 transition">
+                🌸 Change Cover (11 Styles)
+            </button>
+            <div id="spreadStatusPill" class="px-3.5 py-1 rounded-full bg-white/80 border border-black/10 text-[11px] font-medium text-stone-600 shadow-sm">
+                Pages 01-02 • 0 Photos
+            </div>
+        </aside>
+    </main>
+
+    <!-- Bottom Toolbar -->
+    <footer class="sticky bottom-0 z-30 backdrop-blur-md border-t px-4 py-3 flex flex-wrap items-center justify-center gap-3 transition-colors">
+        <button onclick="openCameraModal('photo')" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white/90 hover:bg-white border border-black/10 shadow-sm transition">
+            ➕ Add Photo
+        </button>
+        <button onclick="toggleStickerDrawer()" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white/90 hover:bg-white border border-black/10 shadow-sm transition">
+            🎀 Stickers
+        </button>
+        <button onclick="openBackupModal()" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white/90 hover:bg-white border border-black/10 shadow-sm transition">
+            💾 Backup / Restore
+        </button>
+        <button onclick="toggleLullaby()" id="lullabyBtn" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white/90 hover:bg-white border border-black/10 shadow-sm transition">
+            🎵 Lullaby (Off)
+        </button>
+    </footer>
+
+    <!-- Sticker Drawer (36+ Stickers, 5 Categories) -->
+    <div id="stickerDrawer" class="hidden fixed bottom-16 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-xl bg-white/95 backdrop-blur-md rounded-2xl border border-black/10 shadow-2xl p-4">
+        <div class="flex items-center justify-between mb-3">
+            <h3 class="font-serif-display font-semibold text-base text-stone-800">🎀 Sticker Library</h3>
+            <button onclick="toggleStickerDrawer()" class="w-7 h-7 rounded-full hover:bg-stone-100 text-stone-500">✕</button>
+        </div>
+        <div id="stickerTabs" class="flex flex-wrap gap-1.5 mb-3"></div>
+        <div id="stickerGrid" class="grid grid-cols-6 sm:grid-cols-8 gap-2 max-h-40 overflow-y-auto p-1"></div>
+        <p class="text-[11px] text-stone-500 mt-2 text-center">Click any sticker to place it on the cover or open spread, then drag it anywhere!</p>
+    </div>
+
+    <!-- Website Theme Modal (six illustrated diary themes) -->
+    <div id="themeModal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-serif-display font-semibold text-xl text-stone-800">🎨 Choose Your Diary Theme</h3>
+                <button onclick="closeModal('themeModal')" class="w-8 h-8 rounded-full hover:bg-stone-100">✕</button>
+            </div>
+            <p class="text-xs text-stone-500 mb-4">Give the whole diary a new mood, from its backdrop to its buttons and cover.</p>
+            <div id="themeSwatches" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+        </div>
+    </div>
+
+    <!-- Albums Library Modal -->
+    <div id="albumsModal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-serif-display font-semibold text-xl text-stone-800">📚 Your Photo Diaries</h3>
+                <button onclick="closeModal('albumsModal')" class="w-8 h-8 rounded-full hover:bg-stone-100">✕</button>
+            </div>
+            <div class="flex gap-2 mb-4">
+                <input id="newAlbumTitleInput" type="text" placeholder="e.g. Summer Picnic 2026..." class="flex-1 px-3 py-2 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-rose-300">
+                <button onclick="createNewAlbum()" class="px-4 py-2 rounded-xl bg-rose-200 hover:bg-rose-300 text-stone-800 text-sm font-semibold transition">+ New Album</button>
+            </div>
+            <div id="albumsList" class="space-y-2 max-h-64 overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <!-- Cover Picker Modal (11 Styles) -->
+    <div id="coverPickerModal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-serif-display font-semibold text-xl text-stone-800">🌸 Customize Diary Cover</h3>
+                <button onclick="closeModal('coverPickerModal')" class="w-8 h-8 rounded-full hover:bg-stone-100">✕</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                <div>
+                    <label class="text-xs font-medium text-stone-500 block mb-1">Cover Title</label>
+                    <input id="coverTitleInput" type="text" oninput="updateCoverMeta()" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm">
+                </div>
+                <div>
+                    <label class="text-xs font-medium text-stone-500 block mb-1">Subtitle</label>
+                    <input id="coverSubtitleInput" type="text" oninput="updateCoverMeta()" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm">
+                </div>
+            </div>
+            <div class="flex flex-wrap gap-2 mb-4">
+                <button onclick="openCameraModal('cover')" class="px-3 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-xs font-semibold text-stone-800">📸 Snap Cover</button>
+                <label class="px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-xs font-semibold text-stone-800 cursor-pointer">
+                    📁 Upload Photo
+                    <input type="file" accept="image/*" class="hidden" onchange="handleCoverFileUpload(event)">
+                </label>
+                <button onclick="removeCoverPhoto()" class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-xs font-semibold text-red-700">🗑 Remove Photo</button>
+            </div>
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-stone-500 mb-2">Choose Cover Texture (11 Styles)</h4>
+            <div id="coverSwatches" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5"></div>
+        </div>
+    </div>
+
+    <!-- Live Camera / Upload Modal -->
+    <div id="cameraModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl">
+            <div class="flex items-center justify-between mb-3">
+                <h3 id="cameraModalTitle" class="font-serif-display font-semibold text-lg text-stone-800">📸 Snap a Memory</h3>
+                <button onclick="closeCameraModal()" class="w-8 h-8 rounded-full hover:bg-stone-100">✕</button>
+            </div>
+            <div class="relative bg-stone-900 rounded-2xl overflow-hidden aspect-[4/3] mb-3 flex items-center justify-center">
+                <video id="cameraVideo" autoplay playsinline class="w-full h-full object-cover"></video>
+                <canvas id="cameraCanvas" class="hidden w-full h-full object-cover"></canvas>
+                <div id="cameraErrorMsg" class="hidden text-white/80 text-xs text-center p-4">Camera unavailable. Use the Upload Photo button below!</div>
+            </div>
+            <input id="cameraCaptionInput" type="text" placeholder="Add a short handwritten comment..." class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm mb-3">
+            <div class="flex flex-wrap gap-2 justify-center">
+                <button id="snapBtn" onclick="takeSnapshot()" class="px-4 py-2 rounded-full bg-rose-300 hover:bg-rose-400 text-stone-900 text-sm font-semibold transition">● Capture</button>
+                <button id="retakeBtn" onclick="retakePhoto()" class="hidden px-4 py-2 rounded-full bg-stone-200 hover:bg-stone-300 text-stone-800 text-sm font-semibold">↺ Retake</button>
+                <button id="savePhotoBtn" onclick="saveCapturedPhoto()" class="hidden px-4 py-2 rounded-full bg-emerald-300 hover:bg-emerald-400 text-stone-900 text-sm font-semibold">✓ Save to Diary</button>
+                <label class="px-4 py-2 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 text-sm font-medium cursor-pointer">
+                    📁 Upload
+                    <input type="file" accept="image/*" class="hidden" onchange="handleModalFileFallback(event)">
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- Photo Detail & Comment Modal -->
+    <div id="photoDetailModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="font-serif-display font-semibold text-lg text-stone-800">Memory Note</h3>
+                <button onclick="closeModal('photoDetailModal')" class="w-8 h-8 rounded-full hover:bg-stone-100">✕</button>
+            </div>
+            <div class="bg-stone-50 p-3 pb-5 rounded-xl shadow-inner mb-3">
+                <img id="detailPhotoImg" src="" alt="Memory" class="w-full max-h-64 object-cover rounded-lg mb-3">
+                <input id="detailCommentInput" type="text" placeholder="Write a personal comment..." class="w-full font-handwriting text-xl text-center bg-transparent border-b border-stone-300 focus:outline-none focus:border-rose-400 pb-1">
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex gap-1.5">
+                    <button onclick="setActivePhotoAsCover()" class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-xs font-semibold text-stone-800">Set Cover</button>
+                    <button onclick="deleteActivePhoto()" class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-xs font-semibold text-red-700">Delete</button>
+                </div>
+                <button onclick="savePhotoDetail()" class="px-4 py-1.5 rounded-xl bg-rose-200 hover:bg-rose-300 text-xs font-semibold text-stone-900">Save Comment</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Storage & Backup Modal -->
+    <div id="backupModal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="font-serif-display font-semibold text-xl text-stone-800">💾 Storage & Backup</h3>
+                <button onclick="closeModal('backupModal')" class="w-8 h-8 rounded-full hover:bg-stone-100">✕</button>
+            </div>
+            <p class="text-xs text-stone-600 mb-4 leading-relaxed">
+                All photos, covers, comments, and stickers are stored <strong>100% locally on your device</strong> using IndexedDB. Save a <code>.json</code> backup anytime so your diaries never get lost when switching browsers or devices.
+            </p>
+            <div class="flex flex-col gap-2.5">
+                <button onclick="exportBackupJSON()" class="w-full py-2.5 rounded-xl bg-rose-200 hover:bg-rose-300 text-stone-900 font-semibold text-sm transition">
+                    ⬇️ Save Backup (.json)
+                </button>
+                <label class="w-full py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 font-semibold text-sm text-center cursor-pointer transition">
+                    ⬆️ Load Backup (.json)
+                    <input type="file" accept=".json" class="hidden" onchange="importBackupJSON(event)">
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-full bg-stone-900 text-white text-xs font-medium shadow-xl"></div>
+
+    <!-- Main Application Logic -->
+    <script src="script.js"></script>

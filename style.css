@@ -1,0 +1,483 @@
+:root {
+--bg-cream: #F8F3EC;
+--paper: #FBF8F3;
+--ink: #3E332E;
+--ink-soft: #7A6B63;
+--casing: linear-gradient(180deg, #E8CACD 0%, #DCBABE 100%);
+--surface: rgba(255, 250, 245, 0.94);
+--line: #EEDAD3;
+--accent: #D98996;
+}
+
+body {
+font-family: 'Inter', sans-serif;
+color: var(--ink);
+min-height: 100vh;
+overflow-x: hidden;
+transition: background 0.35s ease, color 0.35s ease;
+}
+
+.font-serif-display { font-family: 'Playfair Display', Georgia, serif; }
+.font-handwriting { font-family: 'Caveat', cursive; }
+
+/* ========================
+
+11 Cute Diary Cover Styles
+
+======================== */
+.cover-base {
+box-shadow:
+inset -6px 0 18px rgba(80, 60, 50, 0.12),
+inset 14px 0 22px rgba(255, 255, 255, 0.35),
+14px 20px 40px rgba(62, 51, 46, 0.18),
+2px 4px 12px rgba(62, 51, 46, 0.1);
+}
+
+.cover-linen {
+background-color: #EFE8DD;
+background-image:
+linear-gradient(90deg, rgba(255,255,255,0.28) 50%, transparent 50%),
+linear-gradient(rgba(180,160,140,0.09) 50%, transparent 50%);
+background-size: 6px 6px, 6px 6px;
+color: #3E332E;
+}
+
+.cover-gingham {
+background-color: #FCECEF;
+background-image:
+linear-gradient(90deg, rgba(235, 174, 185, 0.42) 50%, transparent 50%),
+linear-gradient(rgba(235, 174, 185, 0.42) 50%, transparent 50%);
+background-size: 28px 28px;
+color: #5C3A41;
+}
+
+.cover-lavender {
+background:
+radial-gradient(circle at 20% 25%, rgba(168, 139, 204, 0.25) 0 14px, transparent 15px),
+radial-gradient(circle at 82% 72%, rgba(140, 174, 135, 0.22) 0 18px, transparent 19px),
+linear-gradient(150deg, #EFE9F7 0%, #DFD2EE 100%);
+color: #4A3B5C;
+}
+
+.cover-matcha {
+background:
+radial-gradient(circle at 18% 82%, rgba(132, 160, 118, 0.25) 0 22px, transparent 23px),
+radial-gradient(circle at 84% 18%, rgba(132, 160, 118, 0.22) 0 16px, transparent 17px),
+linear-gradient(160deg, #E2EADB 0%, #CBD8C2 100%);
+color: #34442E;
+}
+
+.cover-sky {
+background:
+radial-gradient(circle at 22% 24%, rgba(255,255,255,0.75) 0 18px, transparent 19px),
+radial-gradient(circle at 30% 22%, rgba(255,255,255,0.75) 0 14px, transparent 15px),
+radial-gradient(circle at 78% 76%, rgba(255,255,255,0.7) 0 22px, transparent 23px),
+linear-gradient(180deg, #CDE3F5 0%, #E7F2FA 100%);
+color: #2F485E;
+}.cover-polka {
+background-color: #FBE4E6;
+background-image:
+radial-gradient(#FFFFFF 2.5px, transparent 2.6px),
+radial-gradient(#F3BCC3 2.5px, transparent 2.6px);
+background-size: 24px 24px;
+background-position: 0 0, 12px 12px;
+color: #6B3C44;
+}
+
+.cover-checker {
+background-color: #FFF4DC;
+background-image:
+linear-gradient(45deg, rgba(232, 187, 112, 0.36) 25%, transparent 25%),
+linear-gradient(-45deg, rgba(232, 187, 112, 0.36) 25%, transparent 25%),
+linear-gradient(45deg, transparent 75%, rgba(232, 187, 112, 0.36) 75%),
+linear-gradient(-45deg, transparent 75%, rgba(232, 187, 112, 0.36) 75%);
+background-size: 32px 32px;
+background-position: 0 0, 0 16px, 16px -16px, -16px 0;
+color: #5E4520;
+}
+
+.cover-kraft {
+background:
+repeating-linear-gradient(0deg, rgba(110, 82, 54, 0.04) 0px, rgba(110, 82, 54, 0.04) 2px, transparent 2px, transparent 4px),
+linear-gradient(145deg, #DEC7A9 0%, #C7AA88 100%);
+color: #46321F;
+}
+
+.cover-midnight {
+background-color: #26304A;
+background-image:
+radial-gradient(rgba(255,255,255,0.85) 1.5px, transparent 1.6px),
+radial-gradient(rgba(244, 219, 158, 0.9) 1.2px, transparent 1.3px),
+linear-gradient(160deg, #1E273E 0%, #344061 100%);
+background-size: 46px 46px, 34px 34px, 100% 100%;
+background-position: 0 0, 17px 21px, 0 0;
+color: #F7ECD2;
+}
+
+.cover-blossom {
+background:
+radial-gradient(circle at 18% 20%, rgba(244, 172, 190, 0.55) 0%, transparent 45%),
+radial-gradient(circle at 82% 80%, rgba(248, 200, 210, 0.65) 0%, transparent 50%),
+linear-gradient(135deg, #FFF5F7 0%, #FBE2E8 100%);
+color: #693846;
+}
+
+.cover-terracotta {
+background:
+radial-gradient(circle at 85% 15%, rgba(247, 214, 189, 0.5) 0%, transparent 42%),
+linear-gradient(155deg, #E8B59B 0%, #D99679 100%);
+color: #4A2C21;
+}
+
+/* ========================
+   Six illustrated diary themes
+   ======================== */
+body.site-theme-bunny {
+--paper: #FFFCF8;
+--ink: #5A453F;
+--casing: linear-gradient(180deg, #E8CACD 0%, #DCBABE 100%);
+--surface: rgba(255, 248, 242, 0.95);
+--line: #EACBC8;
+--accent: #C77784;
+background-color: #FFF8F1;
+background-image:
+linear-gradient(90deg, rgba(238, 190, 194, 0.22) 50%, transparent 50%),
+linear-gradient(rgba(238, 190, 194, 0.22) 50%, transparent 50%),
+radial-gradient(circle at 15% 20%, rgba(255, 223, 220, 0.65), transparent 34%),
+radial-gradient(circle at 88% 78%, rgba(255, 227, 207, 0.68), transparent 38%);
+background-size: 34px 34px, 34px 34px, 100% 100%, 100% 100%;
+color: #5A453F;
+}
+
+body.site-theme-midnight {
+--paper: #F4F2FA;
+--ink: #393653;
+--casing: linear-gradient(145deg, #7775A9 0%, #3E426D 100%);
+--surface: rgba(41, 43, 73, 0.94);
+--line: rgba(196, 190, 239, 0.42);
+--accent: #C7B5F1;
+background-color: #3D426C;
+background-image:
+linear-gradient(rgba(214, 215, 255, 0.08) 1px, transparent 1px),
+linear-gradient(90deg, rgba(214, 215, 255, 0.08) 1px, transparent 1px),
+radial-gradient(circle at 18% 24%, rgba(180, 160, 242, 0.42), transparent 38%),
+radial-gradient(circle at 85% 72%, rgba(247, 215, 188, 0.34), transparent 40%),
+radial-gradient(rgba(255, 246, 196, 0.92) 1.2px, transparent 1.8px),
+linear-gradient(145deg, #373A61, #696B9B);
+background-size: 28px 28px, 28px 28px, 100% 100%, 100% 100%, 58px 58px, 100% 100%;
+color: #F4F2FA;
+}
+
+body.site-theme-strawberry {
+--paper: #FFF9FA;
+--ink: #6D3440;
+--casing: linear-gradient(180deg, #F29FB0 0%, #E07E92 100%);
+--surface: rgba(255, 246, 242, 0.96);
+--line: #F1C4C3;
+--accent: #D98791;
+background-color: #FFF0EE;
+background-image:
+linear-gradient(90deg, rgba(244, 174, 178, 0.26) 50%, transparent 50%),
+linear-gradient(rgba(244, 174, 178, 0.26) 50%, transparent 50%),
+radial-gradient(circle at 18px 0, transparent 10px, rgba(255, 251, 247, 0.85) 10.5px, rgba(255, 251, 247, 0.85) 12px, transparent 12.5px),
+radial-gradient(circle at 0 0, rgba(255, 255, 255, 0.7), transparent 44%);
+background-size: 40px 40px, 40px 40px, 36px 18px, 100% 100%;
+color: #6D3440;
+}
+
+body.site-theme-cloud {
+--paper: #F7FBFF;
+--ink: #344D67;
+--casing: linear-gradient(135deg, #B8EAF5 0%, #C8B6EC 100%);
+--surface: rgba(246, 251, 255, 0.94);
+--line: #C7DDF2;
+--accent: #8CABC8;
+background-color: #E6F3FC;
+background-image:
+linear-gradient(rgba(163, 194, 226, 0.15) 1px, transparent 1px),
+linear-gradient(90deg, rgba(163, 194, 226, 0.15) 1px, transparent 1px),
+radial-gradient(ellipse at 12% 18%, rgba(255,255,255,0.95) 0 9%, transparent 24%),
+radial-gradient(ellipse at 89% 78%, rgba(255,255,255,0.9) 0 12%, transparent 27%),
+linear-gradient(125deg, #F6E8F7 0%, #D9EFFB 48%, #E4DBF7 100%);
+background-size: 32px 32px, 32px 32px, 100% 100%, 100% 100%, 100% 100%;
+color: #344D67;
+}
+
+body.site-theme-botanical {
+--paper: #FBF9F2;
+--ink: #384632;
+--casing: linear-gradient(180deg, #8DA381 0%, #6F8764 100%);
+--surface: rgba(250, 246, 232, 0.95);
+--line: #D6C9A8;
+--accent: #7D8D6C;
+background-color: #F4EEDC;
+background-image:
+linear-gradient(rgba(153, 139, 103, 0.15) 1px, transparent 1px),
+linear-gradient(90deg, rgba(153, 139, 103, 0.15) 1px, transparent 1px),
+radial-gradient(ellipse at 8% 50%, rgba(255, 255, 255, 0.72), transparent 37%),
+radial-gradient(circle at 86% 22%, rgba(154, 169, 126, 0.3), transparent 34%),
+linear-gradient(135deg, #F7F0DE, #E8E3CF);
+background-size: 26px 26px, 26px 26px, 100% 100%, 100% 100%, 100% 100%;
+color: #384632;
+}
+
+body.site-theme-holo {
+--paper: #FFFBFF;
+--ink: #573B66;
+--casing: linear-gradient(135deg, #F7B7DF 0%, #C7B8FF 50%, #A8E6F0 100%);
+--surface: rgba(255, 247, 252, 0.94);
+--line: #E5CCE9;
+--accent: #B783A7;
+background:
+radial-gradient(rgba(255,255,255,0.94) 1.4px, transparent 2px),
+radial-gradient(rgba(218,190,255,0.85) 1.2px, transparent 2px),
+radial-gradient(circle at 18% 20%, rgba(255, 194, 232, 0.65) 0%, transparent 42%),
+radial-gradient(circle at 82% 24%, rgba(186, 239, 255, 0.7) 0%, transparent 40%),
+radial-gradient(circle at 52% 85%, rgba(213, 191, 255, 0.68) 0%, transparent 45%),
+linear-gradient(135deg, #FFE6F5 0%, #EFE8FF 50%, #E0F9FF 100%);
+background-size: 56px 56px, 43px 43px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+background-position: 0 0, 19px 13px, 0 0, 0 0, 0 0, 0 0;
+color: #573B66;
+}
+
+body.site-theme-bunny header,
+body.site-theme-bunny footer,
+body.site-theme-strawberry header,
+body.site-theme-strawberry footer,
+body.site-theme-cloud header,
+body.site-theme-cloud footer,
+body.site-theme-botanical header,
+body.site-theme-botanical footer {
+background: var(--surface);
+border-color: var(--line);
+}
+
+body.site-theme-midnight header,
+body.site-theme-midnight footer {
+background: var(--surface);
+border-color: var(--line);
+color: #F4F2FA;
+}
+
+body.site-theme-holo header,
+body.site-theme-holo footer {
+background: linear-gradient(90deg, rgba(255,240,250,0.96), rgba(242,238,255,0.96), rgba(234,250,255,0.96));
+border-color: var(--line);
+}
+
+body > header,
+body > footer {
+box-shadow: 0 4px 18px rgba(73, 49, 65, 0.08);
+}
+
+body.site-theme-midnight > header,
+body.site-theme-midnight > footer {
+box-shadow: 0 4px 22px rgba(17, 18, 43, 0.25);
+}
+
+body:is(.site-theme-bunny, .site-theme-midnight, .site-theme-strawberry, .site-theme-cloud, .site-theme-botanical, .site-theme-holo) header button,
+body:is(.site-theme-bunny, .site-theme-midnight, .site-theme-strawberry, .site-theme-cloud, .site-theme-botanical, .site-theme-holo) footer button,
+body:is(.site-theme-bunny, .site-theme-midnight, .site-theme-strawberry, .site-theme-cloud, .site-theme-botanical, .site-theme-holo) aside button {
+background-color: var(--surface);
+border-color: var(--line);
+color: var(--ink);
+box-shadow: 0 2px 8px rgba(67, 45, 54, 0.1);
+}
+
+body.site-theme-midnight header button,
+body.site-theme-midnight footer button,
+body.site-theme-midnight aside button {
+color: #F4F2FA;
+}
+
+body.site-theme-midnight aside button {
+background-color: rgba(244, 242, 250, 0.96);
+color: #393653;
+}
+
+body.site-theme-midnight aside button * {
+color: #393653;
+}
+
+body:is(.site-theme-bunny, .site-theme-midnight, .site-theme-strawberry, .site-theme-cloud, .site-theme-botanical, .site-theme-holo) aside > button:first-child > div {
+background: var(--casing);
+}
+
+body:is(.site-theme-bunny, .site-theme-midnight, .site-theme-strawberry, .site-theme-cloud, .site-theme-botanical, .site-theme-holo) #themeModal > div {
+background: var(--paper);
+border: 1px solid var(--line);
+color: var(--ink);
+}
+
+.theme-swatch {
+background: var(--paper);
+border-color: var(--line);
+}
+
+.theme-swatch:hover,
+.theme-swatch:focus-visible {
+border-color: var(--accent);
+}
+
+.theme-swatch-preview {
+box-shadow: inset 0 0 0 1px rgba(255,255,255,0.35);
+}
+
+main {
+isolation: isolate;
+}
+
+main > * {
+position: relative;
+z-index: 1;
+}
+
+main::before,
+main::after {
+position: absolute;
+z-index: 0;
+pointer-events: none;
+white-space: pre-wrap;
+font-size: clamp(1.1rem, 3vw, 2.4rem);
+line-height: 2;
+opacity: 0.43;
+filter: drop-shadow(0 2px 3px rgba(255,255,255,0.6));
+}
+
+main::before {
+content: "✦  ✧\A   ☁";
+top: 2%;
+left: 2%;
+}
+
+main::after {
+content: "✧  ✦\A ☁";
+right: 2%;
+bottom: 4%;
+text-align: right;
+}
+
+body.site-theme-bunny main::before { content: "♡  ✿\A  🐰"; }
+body.site-theme-bunny main::after { content: "✧  ♡\A  🌼"; }
+body.site-theme-midnight main::before { content: "✦  ☾\A   ✧"; color: #FFF0BE; }
+body.site-theme-midnight main::after { content: "✧  ✦\A ☁"; color: #FFF0BE; }
+body.site-theme-strawberry main::before { content: "🍓  ✿\A  ♡"; }
+body.site-theme-strawberry main::after { content: "✿  🍓\A  ✧"; }
+body.site-theme-cloud main::before { content: "✧  ☁\A  🪽"; }
+body.site-theme-cloud main::after { content: "☁  ✧\A  ♡"; }
+body.site-theme-botanical main::before { content: "✿  ❀\A  🌿"; }
+body.site-theme-botanical main::after { content: "🌼  ❧\A  ✿"; }
+body.site-theme-holo main::before { content: "✦  ✧\A  ✨"; }
+body.site-theme-holo main::after { content: "✧  ✦\A  ✨"; }
+
+body.site-theme-bunny #closedBook.cover-linen {
+background-color: #F9DDE0;
+background-image:
+linear-gradient(90deg, rgba(255,255,255,0.34) 50%, transparent 50%),
+linear-gradient(rgba(255,255,255,0.34) 50%, transparent 50%),
+radial-gradient(circle at 80% 20%, rgba(255,255,255,0.42), transparent 45%);
+background-size: 20px 20px, 20px 20px, 100% 100%;
+color: #713F50;
+}
+
+body.site-theme-midnight #closedBook.cover-linen {
+background-color: #8582B5;
+background-image:
+radial-gradient(rgba(255,244,197,0.9) 1.5px, transparent 1.8px),
+radial-gradient(rgba(255,255,255,0.56) 1px, transparent 1.5px),
+linear-gradient(145deg, #AAA2D0, #666B9A);
+background-size: 34px 34px, 25px 25px, 100% 100%;
+color: #FFF5D9;
+}
+
+body.site-theme-strawberry #closedBook.cover-linen {
+background-color: #F7D6D4;
+background-image:
+linear-gradient(90deg, rgba(255,255,255,0.28) 50%, transparent 50%),
+linear-gradient(rgba(255,255,255,0.28) 50%, transparent 50%),
+linear-gradient(135deg, #F9DAD8, #F2BFC7);
+background-size: 16px 16px, 16px 16px, 100% 100%;
+color: #78454D;
+}
+
+body.site-theme-cloud #closedBook.cover-linen {
+background-color: #D7E8F8;
+background-image:
+radial-gradient(circle at 22% 24%, rgba(255,255,255,0.75) 0 22px, transparent 23px),
+radial-gradient(circle at 78% 72%, rgba(220,238,255,0.8) 0 25px, transparent 26px),
+linear-gradient(140deg, #C4EAF4, #D8C9EF);
+color: #465F7F;
+}
+
+body.site-theme-botanical #closedBook.cover-linen {
+background-color: #E7D7BA;
+background-image:
+radial-gradient(circle at 18% 18%, rgba(120,142,99,0.24) 0 2px, transparent 3px),
+radial-gradient(circle at 80% 78%, rgba(166,127,83,0.22) 0 3px, transparent 4px),
+linear-gradient(145deg, #F1DFC9, #D8C3A4);
+background-size: 24px 24px, 31px 31px, 100% 100%;
+color: #594632;
+}
+
+body.site-theme-holo #closedBook.cover-linen {
+background-color: #F2D3E5;
+background-image:
+radial-gradient(circle at 18% 18%, rgba(255,255,255,0.72), transparent 36%),
+radial-gradient(circle at 84% 78%, rgba(183,225,249,0.62), transparent 42%),
+linear-gradient(135deg, #F8D4E5, #D8D1F2 60%, #C8E8EC);
+color: #674E73;
+}
+
+/* Polaroid Styling */
+.polaroid {
+background: #fff;
+padding: 8px 8px 22px 8px;
+border-radius: 4px;
+box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+transition: transform 0.2s ease, box-shadow 0.2s ease;
+position: relative;
+}
+.polaroid:hover {
+transform: scale(1.04) rotate(0deg) !important;
+box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
+z-index: 15;
+}
+.washi-tape {
+position: absolute;
+top: -8px;
+left: 50%;
+transform: translateX(-50%) rotate(-2deg);
+width: 48px;
+height: 14px;
+background: rgba(243, 209, 211, 0.75);
+backdrop-filter: blur(2px);
+border-radius: 2px;
+box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+}
+
+/* Placed Draggable Sticker */
+.placed-sticker {
+position: absolute;
+cursor: grab;
+user-select: none;
+pointer-events: auto;
+font-size: 2rem;
+line-height: 1;
+filter: drop-shadow(0 3px 6px rgba(0,0,0,0.18));
+}
+.placed-sticker:active { cursor: grabbing; }
+.placed-sticker .delete-sticker-btn {
+position: absolute;
+top: -8px;
+right: -8px;
+width: 18px;
+height: 18px;
+border-radius: 9999px;
+background: #ef4444;
+color: #fff;
+font-size: 10px;
+display: none;
+align-items: center;
+justify-content: center;
+}
+.placed-sticker:hover .delete-sticker-btn { display: flex; }
